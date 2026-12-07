@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LegalHub | Admin Dashboard</title>
+    <meta
+      name="description"
+      content="Administrative dashboard for publishing public legal resources."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="adminPage">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand" aria-label="LegalHub public page">
+          <i class="fas fa-scale-balanced"></i>
+          <span>LegalHub</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Admin navigation">
+          <span class="text-muted"><i class="fas fa-user-shield"></i> Admin workspace</span>
+          <a href="dashboard.html" class="action-link">Dashboard</a>
+          <a href="admin.html" class="action-link is-current" aria-current="page">Publish content</a>
+          <a href="index.html" class="action-link secondary">View public page</a>
+          <a href="#logout" id="adminLogout" class="action-link secondary logout-link"><i class="fas fa-right-from-bracket"></i> Log out</a>
+        </nav>
+      </div>
+    </header>
+
+    <div id="messageContainer" class="container message-container"></div>
+
+    <main class="container page-shell">
+      <section class="section-block admin-panel">
+        <div class="section-head">
+          <span class="eyebrow admin-eyebrow">Content management</span>
+          <h1><i class="fas fa-user-shield"></i> Admin Dashboard</h1>
+          <p class="admin-intro">Publish legal updates, notices, and summaries to the public library.</p>
+        </div>
+
+        <div class="admin-layout">
+          <form id="adminForm" class="admin-form">
+            <div class="form-row">
+              <label>
+                Title
+                <input type="text" id="postTitle" placeholder="Judgment summary title" required />
+              </label>
+            </div>
+
+            <div class="form-row two-col">
+              <label>
+                Category
+                <select id="postCategory">
+                  <option value="Civil Law">Civil Law</option>
+                  <option value="Criminal Law">Criminal Law</option>
+                  <option value="Constitution">Constitution</option>
+                  <option value="Labour Law">Labour Law</option>
+                  <option value="Tax Law">Tax Law</option>
+                  <option value="Family Law">Family Law</option>
+                </select>
+              </label>
+
+              <label>
+                Type
+                <select id="postType">
+                  <option value="Judgment">Judgment</option>
+                  <option value="Act">Act</option>
+                  <option value="Policy">Policy</option>
+                  <option value="Notice">Notice</option>
+                  <option value="Article">Article</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Summary
+                <textarea id="postSummary" rows="4" placeholder="Write a clear public summary..." required></textarea>
+              </label>
+            </div>
+
+            <div class="form-row two-col">
+              <label>
+                Image URL
+                <input type="url" id="postImage" placeholder="https://example.com/image.jpg" />
+              </label>
+
+              <label>
+                Upload image
+                <input type="file" id="imageUpload" accept="image/*" />
+                <small class="file-hint">JPG, PNG, GIF, or WEBP up to 10 MB.</small>
+              </label>
+            </div>
+
+            <div class="form-row two-col">
+              <label>
+                PDF URL
+                <input type="url" id="postPdf" placeholder="https://example.com/document.pdf" />
+              </label>
+
+              <label>
+                Upload PDF
+                <input type="file" id="pdfUpload" accept="application/pdf,.pdf" />
+                <small class="file-hint">PDF documents up to 10 MB.</small>
+              </label>
+            </div>
+
+            <p id="imageStatus" class="file-status" aria-live="polite"></p>
+            <p id="pdfStatus" class="file-status" aria-live="polite"></p>
+
+            <div class="form-row">
+              <div id="imagePreview" class="image-preview hidden"></div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn submit-btn">
+                <i class="fas fa-cloud-arrow-up"></i>
+                Publish to public library
+              </button>
+            </div>
+          </form>
+
+          <aside class="admin-side">
+            <div class="side-heading">
+              <div>
+                <h2>Manage documents</h2>
+                <p class="side-note">Published items appear immediately on the public page.</p>
+              </div>
+              <span id="uploadCount" class="upload-count">0</span>
+            </div>
+            <label class="admin-search" for="uploadSearch">
+              <span class="sr-only">Search published documents</span>
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <input type="search" id="uploadSearch" placeholder="Search documents" />
+            </label>
+            <div id="recentUploads" class="upload-list"></div>
+
+            <div class="admin-divider"></div>
+
+            <form id="adminAccountForm" class="admin-account-form">
+              <h2><i class="fas fa-user-plus"></i> Add administrator</h2>
+              <p class="side-note">Only an existing administrator can create another admin account.</p>
+              <label>Name<input type="text" id="adminName" required autocomplete="name" /></label>
+              <label>Email<input type="email" id="adminEmail" required autocomplete="email" /></label>
+              <label>Temporary password<input type="password" id="adminPassword" minlength="8" required autocomplete="new-password" /></label>
+              <button type="submit" class="button admin-account-submit"><i class="fas fa-user-shield"></i> Create admin</button>
+            </form>
+
+            <form id="promoteAdminForm" class="admin-account-form">
+              <h2><i class="fas fa-arrow-up"></i> Promote registered user</h2>
+              <p class="side-note">Use the email of an existing user account.</p>
+              <label>User email<input type="email" id="promoteAdminEmail" required autocomplete="email" /></label>
+              <button type="submit" class="button outline admin-account-submit"><i class="fas fa-user-shield"></i> Promote user</button>
+            </form>
+
+            <div class="admin-divider"></div>
+
+            <section class="admin-account-form" aria-labelledby="adminInboxTitle">
+              <h2 id="adminInboxTitle"><i class="fas fa-inbox"></i> Member messages</h2>
+              <p class="side-note">Private messages sent by registered users.</p>
+              <div id="adminMessageList" class="admin-message-list"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p>© 2026 LegalHub. Content management workspace.</p>
+      </div>
+    </footer>
+
+    <script src="script.js?v=20260910"></script>
+  </body>
+</html>

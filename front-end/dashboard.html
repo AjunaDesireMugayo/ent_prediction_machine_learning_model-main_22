@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LegalHub | Publishing Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="dashboardPage">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand" aria-label="LegalHub public page">
+          <i class="fas fa-scale-balanced"></i>
+          <span>LegalHub</span>
+        </a>
+        <nav class="nav-links" aria-label="Dashboard navigation">
+          <a href="dashboard.html" class="action-link is-current" aria-current="page">Dashboard</a>
+          <a href="admin.html" class="action-link">Publish content</a>
+          <a href="index.html" class="action-link secondary">View public page</a>
+          <a href="#logout" id="dashboardLogout" class="action-link secondary logout-link"><i class="fas fa-right-from-bracket"></i> Log out</a>
+        </nav>
+      </div>
+    </header>
+
+    <div id="dashboardMessage" class="container message-container"></div>
+
+    <main class="container page-shell dashboard-shell">
+      <section class="dashboard-heading">
+        <div>
+          <span class="eyebrow dashboard-eyebrow">Administration</span>
+          <h1>Publishing overview</h1>
+          <p>Track the library's growth, coverage, and document readiness.</p>
+        </div>
+        <button type="button" id="refreshDashboard" class="button outline">
+          <i class="fas fa-arrows-rotate"></i> Refresh data
+        </button>
+      </section>
+
+      <section class="metric-grid" aria-label="Library totals">
+        <article class="metric-card"><span class="metric-icon"><i class="fas fa-book"></i></span><div><strong id="totalPosts">0</strong><span>Published books</span></div></article>
+        <article class="metric-card"><span class="metric-icon"><i class="fas fa-layer-group"></i></span><div><strong id="totalCategories">0</strong><span>Active categories</span></div></article>
+        <article class="metric-card"><span class="metric-icon"><i class="fas fa-file-pdf"></i></span><div><strong id="totalPdfs">0</strong><span>Downloadable PDFs</span></div></article>
+        <article class="metric-card"><span class="metric-icon"><i class="fas fa-image"></i></span><div><strong id="totalImages">0</strong><span>Items with covers</span></div></article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="dashboard-card category-progress-card">
+          <div class="dashboard-card-heading"><div><h2>Books by category</h2><p>Where the library is growing</p></div><i class="fas fa-chart-column"></i></div>
+          <div id="categoryProgress" class="progress-list"></div>
+        </article>
+
+        <article class="dashboard-card">
+          <div class="dashboard-card-heading"><div><h2>Content readiness</h2><p>Assets attached to published books</p></div><i class="fas fa-list-check"></i></div>
+          <div class="readiness-list">
+            <div class="readiness-row"><div><span>PDF availability</span><strong id="pdfProgressLabel">0%</strong></div><div class="progress-track"><span id="pdfProgressBar"></span></div></div>
+            <div class="readiness-row"><div><span>Cover image availability</span><strong id="imageProgressLabel">0%</strong></div><div class="progress-track"><span id="imageProgressBar"></span></div></div>
+          </div>
+          <div class="type-summary"><h3>Document types</h3><div id="typeSummary"></div></div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid lower-grid">
+        <article class="dashboard-card">
+          <div class="dashboard-card-heading"><div><h2>Recent additions</h2><p>Latest books added to the public library</p></div><i class="fas fa-clock"></i></div>
+          <div id="recentBooks" class="recent-books"></div>
+        </article>
+        <article class="dashboard-card">
+          <div class="dashboard-card-heading"><div><h2>Monthly progress</h2><p>Publication activity over recent months</p></div><i class="fas fa-chart-line"></i></div>
+          <div id="monthlyProgress" class="monthly-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-wrap"><p>© 2026 LegalHub. Administration workspace.</p></div></footer>
+    <script src="dashboard.js?v=20260910"></script>
+  </body>
+</html>

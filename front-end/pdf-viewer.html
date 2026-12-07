@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preview PDF | LegalHub</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .pdf-reader {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background: #eef1f4;
+      }
+
+      .pdf-reader-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem max(1rem, 4vw);
+        background: #17212b;
+        color: #fff;
+      }
+
+      .pdf-reader-header .brand {
+        color: inherit;
+      }
+
+      .pdf-reader-back {
+        color: #fff;
+      }
+
+      .pdf-reader-tools {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 16px;
+        background: #253545;
+      }
+
+      .pdf-reader-tools button {
+        width: 38px;
+        height: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 7px;
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .pdf-reader-tools button:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      #zoomLabel {
+        min-width: 58px;
+        color: #fff;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+
+      #pdfPages {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        width: 100%;
+        padding: 24px 16px 40px;
+      }
+
+      .pdf-page {
+        display: block;
+        max-width: none;
+        height: auto;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(23, 32, 51, 0.16);
+      }
+
+      .pdf-reader-message {
+        margin: auto;
+        padding: 2rem;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body class="pdf-reader">
+    <header class="pdf-reader-header">
+      <a href="index.html#library" class="brand" aria-label="Back to LegalHub library">
+        <i class="fas fa-scale-balanced"></i>
+        <span>LegalHub Reader</span>
+      </a>
+      <a href="index.html#library" class="pdf-reader-back"><i class="fas fa-arrow-left"></i> Back to library</a>
+    </header>
+
+    <div class="pdf-reader-tools" aria-label="Preview zoom controls">
+      <button type="button" id="zoomOut" title="Zoom out" aria-label="Zoom out"><i class="fas fa-minus"></i></button>
+      <span id="zoomLabel">100%</span>
+      <button type="button" id="zoomIn" title="Zoom in" aria-label="Zoom in"><i class="fas fa-plus"></i></button>
+      <button type="button" id="zoomReset" title="Reset zoom" aria-label="Reset zoom"><i class="fas fa-rotate-left"></i></button>
+    </div>
+
+    <main id="pdfPages" aria-label="PDF document preview" oncontextmenu="return false" ondragstart="return false"></main>
+    <p id="pdfReaderMessage" class="pdf-reader-message hidden">This document could not be opened.</p>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+      const pages = document.getElementById('pdfPages');
+      const message = document.getElementById('pdfReaderMessage');
+      const documentUrl = new URLSearchParams(window.location.search).get('document');
+      const zoomLabel = document.getElementById('zoomLabel');
+      let pdfDocument = null;
+      let zoom = 1;
+      let renderVersion = 0;
+
+      function updateZoomLabel() {
+        zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
+      }
+
+      async function renderPages() {
+        if (!pdfDocument) return;
+        const currentVersion = ++renderVersion;
+        pages.innerHTML = '';
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+        for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
+          const page = await pdfDocument.getPage(pageNumber);
+          if (currentVersion !== renderVersion) return;
+
+          const baseViewport = page.getViewport({ scale: 1 });
+          const fitScale = Math.min(1.5, (window.innerWidth - 32) / baseViewport.width);
+          const viewport = page.getViewport({ scale: fitScale * zoom });
+          const canvas = document.createElement('canvas');
+          const context = canvas.getContext('2d', { alpha: false });
+          canvas.className = 'pdf-page';
+          canvas.style.width = `${viewport.width}px`;
+          canvas.style.height = `${viewport.height}px`;
+          canvas.width = Math.floor(viewport.width * pixelRatio);
+          canvas.height = Math.floor(viewport.height * pixelRatio);
+          canvas.setAttribute('aria-label', `Page ${pageNumber} of ${pdfDocument.numPages}`);
+          pages.appendChild(canvas);
+          await page.render({
+            canvasContext: context,
+            viewport,
+            transform: pixelRatio === 1 ? null : [pixelRatio, 0, 0, pixelRatio, 0, 0]
+          }).promise;
+        }
+      }
+
+      document.getElementById('zoomOut').addEventListener('click', () => {
+        zoom = Math.max(0.75, +(zoom - 0.25).toFixed(2));
+        updateZoomLabel();
+        renderPages();
+      });
+
+      document.getElementById('zoomIn').addEventListener('click', () => {
+        zoom = Math.min(3, +(zoom + 0.25).toFixed(2));
+        updateZoomLabel();
+        renderPages();
+      });
+
+      document.getElementById('zoomReset').addEventListener('click', () => {
+        zoom = 1;
+        updateZoomLabel();
+        renderPages();
+      });
+
+      async function loadPreview(rawUrl) {
+        const resolved = new URL(rawUrl, window.location.href);
+        const postId = resolved.searchParams.get('id');
+        if (!postId) throw new Error('Preview unavailable.');
+
+        // Ask the server for a one-time token scoped to this document, valid for a few
+        // seconds. Anything that isn't this exact page's own script - a copied link, curl,
+        // a download manager - won't have a live token and gets rejected server-side.
+        const tokenResponse = await fetch('../api/preview-token.php', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: postId })
+        });
+        const tokenResult = await tokenResponse.json();
+        if (!tokenResponse.ok || !tokenResult.success) {
+          throw new Error(tokenResult.message || 'Preview unavailable.');
+        }
+
+        resolved.searchParams.set('token', tokenResult.token);
+
+        return fetch(resolved.toString(), {
+          credentials: 'same-origin',
+          headers: {
+            Accept: 'application/pdf',
+            'X-LegalHub-Preview': '1'
+          }
+        });
+      }
+
+      if (documentUrl) {
+        loadPreview(documentUrl)
+          .then((response) => {
+            if (!response.ok) throw new Error('Preview unavailable.');
+            return response.arrayBuffer();
+          })
+          .then((pdfData) => {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            return window.pdfjsLib.getDocument({ data: pdfData }).promise;
+          })
+          .then((pdf) => {
+            pdfDocument = pdf;
+            return renderPages();
+          })
+          .catch(() => {
+            pages.classList.add('hidden');
+            message.textContent = 'This document preview is unavailable. Please sign in and try again.';
+            message.classList.remove('hidden');
+          });
+      } else {
+        pages.classList.add('hidden');
+        message.classList.remove('hidden');
+      }
+    </script>
+  </body>
+</html>

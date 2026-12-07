@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LegalHub | Sign in</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="authPage">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand" aria-label="LegalHub home">
+          <i class="fas fa-scale-balanced"></i>
+          <span>LegalHub</span>
+        </a>
+        <a href="index.html" class="action-link secondary"><i class="fas fa-arrow-left"></i> Public library</a>
+      </div>
+    </header>
+
+    <main class="auth-page-shell">
+      <section class="auth-page-panel" aria-labelledby="authTitle">
+        <div class="auth-page-mark"><i class="fas fa-scale-balanced"></i></div>
+        <span class="eyebrow auth-page-eyebrow">Secure member access</span>
+        <h1 id="authTitle">Welcome back</h1>
+        <p id="authIntro" class="auth-page-intro">Sign in to preview legal documents. Administrator accounts open the admin workspace.</p>
+
+        <div class="auth-role-switch" aria-label="Choose sign in type">
+          <a href="#login" id="memberLoginOption" class="auth-role-option active"><i class="fas fa-user"></i> User login</a>
+          <a href="#admin-login" id="adminLoginOption" class="auth-role-option hidden"><i class="fas fa-user-shield"></i> Admin login</a>
+        </div>
+
+        <div id="authMessage" class="auth-page-message hidden" role="status"></div>
+
+        <form id="loginForm" class="auth-form">
+          <label>Email<input type="email" id="loginEmail" required autocomplete="email" /></label>
+          <label>Password<input type="password" id="loginPassword" required autocomplete="current-password" /></label>
+          <button type="submit" class="button auth-submit"><i class="fas fa-right-to-bracket"></i> Sign in</button>
+          <p class="auth-switch">New to LegalHub? <button type="button" id="showRegister" class="link-button">Create an account</button></p>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+          <label>Name<input type="text" id="registerName" required autocomplete="name" /></label>
+          <label>Email<input type="email" id="registerEmail" required autocomplete="email" /></label>
+          <label>Password<input type="password" id="registerPassword" minlength="8" required autocomplete="new-password" /></label>
+          <button type="submit" class="button auth-submit"><i class="fas fa-user-plus"></i> Create account</button>
+          <p class="auth-switch">Already registered? <button type="button" id="showLogin" class="link-button">Sign in</button></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-wrap"><p>© 2026 LegalHub. Public legal information portal.</p></div></footer>
+    <script src="auth.js?v=20260910"></script>
+  </body>
+</html>

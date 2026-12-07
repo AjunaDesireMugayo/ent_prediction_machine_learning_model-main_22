@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LegalHub | Public Legal Portal</title>
+    <meta
+      name="description"
+      content="A modern public legal portal for legal documents, updates, and administrative uploads."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="publicPage">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="#top" class="brand" aria-label="LegalHub home">
+          <i class="fas fa-scale-balanced"></i>
+          <span>LegalHub</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#library">Library</a>
+          <a href="#featured">Featured</a>
+          <a href="#categoriesSection">Categories</a>
+          <a href="dashboard.html" id="dashboardWorkspaceLink" class="auth-nav-link admin-workspace-link hidden"><i class="fas fa-gauge-high"></i> Dashboard</a>
+          <a href="admin.html" id="adminWorkspaceLink" class="auth-nav-link admin-workspace-link hidden"><i class="fas fa-user-shield"></i> Admin workspace</a>
+          <a href="user-login.html" id="loginLink" class="auth-nav-link login-link"><i class="fas fa-right-to-bracket"></i> Login</a>
+          <a href="user-login.html#register" id="registerLink" class="auth-nav-link register-link"><i class="fas fa-user-plus"></i> Register</a>
+        </nav>
+      </div>
+    </header>
+
+    <div id="messageContainer" class="container message-container"></div>
+
+    <main id="top" class="container page-shell">
+      <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-copy">
+          <span class="eyebrow">Trusted legal resource portal</span>
+          <h1>Access legal guidance, updates, and public records in one place.</h1>
+          <p>
+            Discover case summaries, legal documents, public notices, and important decisions that keep communities informed.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#library" class="primary-btn">
+              <i class="fas fa-search"></i>
+              Browse Library
+            </a>
+            <span class="documents-badge">
+              <i class="fas fa-file-pdf"></i>
+              <span id="totalDocs">0</span> Published Items
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-stat-box">
+          <div class="stat-item">
+            <strong id="liveCount">120+</strong>
+            <span>Case references</span>
+          </div>
+          <div class="stat-item">
+            <strong>24/7</strong>
+            <span>Public access</span>
+          </div>
+        </div>
+      </section>
+
+      <button type="button" id="openMemberMessage" class="chat-launcher" aria-label="Open message administrator form" title="Message an administrator">
+        <i class="fas fa-comments"></i>
+        <span>Message admin</span>
+      </button>
+      <div id="memberMessageNotice" class="chat-notice hidden" role="status">Message sent</div>
+
+      <section class="contact-section" id="contact" aria-label="Message an administrator">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Member support</span>
+            <h2><i class="fas fa-envelope"></i> Message an administrator</h2>
+            <p>Ask a question about the library or report an issue with a document.</p>
+          </div>
+          <button type="button" id="closeMemberMessage" class="contact-close" aria-label="Close message form" title="Close">
+            <i class="fas fa-xmark"></i>
+          </button>
+        </div>
+        <div id="memberMessageLogin" class="contact-login-prompt">
+          <p>Please log in to send a private message to the administrators.</p>
+          <a href="user-login.html" class="button outline"><i class="fas fa-right-to-bracket"></i> Log in</a>
+        </div>
+        <form id="memberMessageForm" class="contact-form hidden">
+          <label class="contact-label">
+            <span>Subject</span>
+            <input type="text" id="memberMessageSubject" maxlength="180" placeholder="What would you like help with?" required />
+          </label>
+          <label class="contact-label">
+            <span>Your message</span>
+            <textarea id="memberMessageBody" maxlength="5000" placeholder="Type your message to the administrator here..." required></textarea>
+          </label>
+          <button type="submit" class="primary-btn"><i class="fas fa-paper-plane"></i> Send message</button>
+        </form>
+      </section>
+
+      <section class="section-block" id="featured">
+        <div class="section-head">
+          <h2><i class="fas fa-star"></i> Featured Insights</h2>
+          <label class="section-search">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input type="search" id="featuredSearch" placeholder="Search featured" aria-label="Search featured insights" />
+          </label>
+        </div>
+        <div id="featuredGrid" class="featured-grid"></div>
+      </section>
+
+      <section class="section-block" id="categoriesSection">
+        <div class="section-head">
+          <h2><i class="fas fa-tags"></i> Categories</h2>
+          <label class="section-search">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input type="search" id="categorySearch" placeholder="Search categories" aria-label="Search categories" />
+          </label>
+        </div>
+        <div id="categoriesGrid" class="category-grid"></div>
+      </section>
+
+      <section class="section-block" id="library">
+        <div class="section-head">
+          <h2><i class="fas fa-clock"></i> Public Library</h2>
+          <label class="section-search">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input type="search" id="librarySearch" placeholder="Search library" aria-label="Search public library" />
+          </label>
+        </div>
+        <div id="publicPosts" class="public-grid"></div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <div class="footer-about">
+          <div>
+            <h2>About LegalHub</h2>
+            <p>LegalHub helps readers discover and preview public legal information, documents, and updates in one accessible library.</p>
+          </div>
+          <div class="footer-contact">
+            <h2>Reach Out</h2>
+            <a href="https://wa.me/256781117000" target="_blank" rel="noopener" aria-label="Contact LegalHub on WhatsApp">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+            </a>
+            <a href="mailto:admin@legalhub.local" aria-label="Email LegalHub">
+              <i class="fas fa-envelope" aria-hidden="true"></i> admin@legalhub.local
+            </a>
+          </div>
+        </div>
+        <p class="footer-copyright">© 2026 LegalHub. Public legal information portal.</p>
+      </div>
+    </footer>
+
+    <script src="script.js?v=20260911-2"></script>
+  </body>
+</html>

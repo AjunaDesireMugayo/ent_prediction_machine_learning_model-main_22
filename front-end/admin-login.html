@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LegalHub | Administrator login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="authPage" data-auth-role="admin">
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand" aria-label="LegalHub home"><i class="fas fa-scale-balanced"></i><span>LegalHub</span></a>
+        <a href="index.html" class="action-link secondary"><i class="fas fa-arrow-left"></i> Public library</a>
+      </div>
+    </header>
+    <main class="auth-page-shell">
+      <section class="auth-page-panel" aria-labelledby="authTitle">
+        <div class="auth-page-mark"><i class="fas fa-user-shield"></i></div>
+        <span class="eyebrow auth-page-eyebrow">Administrator access</span>
+        <h1 id="authTitle">Admin login</h1>
+        <p id="authIntro" class="auth-page-intro">Sign in to publish content, manage administrators, and view the dashboard.</p>
+        <div id="authMessage" class="auth-page-message hidden" role="status"></div>
+        <form id="loginForm" class="auth-form">
+          <label>Email<input type="email" id="loginEmail" required autocomplete="email" /></label>
+          <label>Password<input type="password" id="loginPassword" required autocomplete="current-password" /></label>
+          <button type="submit" class="button auth-submit"><i class="fas fa-user-shield"></i> Admin login</button>
+          <p class="auth-switch">Already an admin? <a href="admin-register.html" class="link-button">Register another admin</a></p>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-wrap"><p>© 2026 LegalHub. Administration workspace.</p></div></footer>
+    <script src="auth-separate.js?v=20260910"></script>
+  </body>
+</html>
